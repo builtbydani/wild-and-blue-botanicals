@@ -363,6 +363,17 @@ a:hover { color: var(--purple); }
     flex-direction: column;
     gap: 20px;
 }
+.about-text ul {
+    margin: 0;
+    padding-left: 1.4em;   /* room for the bullet marker */
+}
+.about-text li + li {
+    margin-top: 14px;      /* breathing room between bullets */
+}
+.about-text li::marker {
+    color: var(--purple);  /* accent-colored bullets */
+}
+
 .about-greeting {
     font-family: var(--font-display);
     font-size: 30px;
