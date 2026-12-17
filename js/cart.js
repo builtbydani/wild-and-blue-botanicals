@@ -1,7 +1,7 @@
 // ====== SETTINGS =======
 const WEB3FORMS_KEY = "7db9b2f5-1dc7-448c-bf5e-bdbbd3c7f54c";
 const CART_KEY = "wb-cart";
-const MAX_QTY = 5;
+const MAX_QTY = 2;
 
 // ==== MONEY HELPERS ====
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
