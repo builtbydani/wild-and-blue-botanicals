@@ -87,7 +87,7 @@ const products = [
             { label: "Peppermint & Lavender Essential Oils", text: "Deliver a crisp cooling sensation while calming both physical tension and the senses." }
         ],
         use: { title: "How to Use", text: "Scoop a small amount with clean, dry fingers and massage generously into sore shoulders, calves, feet, or lower back after a long day, workout, or before bed. Tip: A light tingling sensation is normal when first applying concentrated magnesium." },
-        ingredients: "Aqua (Water), Magnesium Chloride (Zechstein), Magnesium Sulfate (Epsom Salt), Mangifera Indica (Mango) Seed Butter, Butyrospermum Parkii (Shea) Butter, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Arnica Montana Flower Extract, Cera Alba (Beeswax), Lavandula Angustifolia (Lavender) Oil, Mentha Piperita (Peppermint) Oil, Tocopherol (Vitamin E).",
+        ingredients: "Magnesium Chloride (Zechstein), Magnesium Sulfate (Epsom Salt), Mangifera Indica (Mango) Seed Butter, Butyrospermum Parkii (Shea) Butter, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Arnica Montana Flower Extract, Cera Alba (Beeswax), Aqua (Water), Lavandula Angustifolia (Lavender) Oil, Mentha Piperita (Peppermint) Oil, Tocopherol (Vitamin E).",
         storage: "For external use only. Keep out of reach of children, avoid contact with eyes or sensitive mucous membranes. As with all botanical blends, please perform a patch test before full use. Because this product is water-based it has a shorter shelf life of 3 months when stored in a cool, dry place."
     },
     {
