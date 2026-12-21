@@ -12,8 +12,20 @@ function toCents(dollars) { return Math.round(dollars * 100); }
 let cart = loadCart();
 
 function loadCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; }
-    catch { return {}; }
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(CART_KEY)); }
+    catch { saved = null; }
+
+    // Rebuild a clean cart: only known, orderable products and whole numbers 1–MAX_QTY
+    const clean = {};
+    if (saved && typeof saved === "object") {
+        for (const [id, qty] of Object.entries(saved)) {
+            const n = parseInt(qty, 10);
+            const orderable = products.some((p) => p.id === id && p.price && p.available !== false);
+            if (orderable && n > 0) clean[id] = Math.min(n, MAX_QTY);
+        }
+    }
+    return clean;
 }
 function saveCart() {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
@@ -33,7 +45,7 @@ function setQty(id, qty) {
 function cartLines() {
     return Object.entries(cart)
         .map(([id, qty]) => ({ product: products.find((p) => p.id === id), qty }))
-        .filter((line) => line.product && line.product.price);
+        .filter((line) => line.product && line.product.price && line.product.available !== false);
 }
 function cartTotalCents() {
     return cartLines().reduce((sum, l) => sum + toCents(l.product.price) * l.qty, 0);

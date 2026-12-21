@@ -6,6 +6,17 @@
     <title>Products · Wild &amp; Blue Botanicals</title>
     <meta name="description" content="Discover products offered by Wild &amp; Blue Botanicals">
 
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' https://fonts.googleapis.com;
+               font-src https://fonts.gstatic.com;
+               img-src 'self';
+               connect-src https://api.web3forms.com;
+               form-action 'none';
+               base-uri 'self';
+               object-src 'none'">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
@@ -47,15 +58,15 @@
                     <path d="M20 24c-6 0-10-4-10-9 6 0 10 4 10 9z"/>
                     <path d="M20 24c6 0 10-4 10-9-6 0-10 4-10 9z"/>
                 </svg>
-                <h1>Products</h1>
+                <h1>Explore Our Small-Batch Blends</h1>
+                <p>From soothing herbal balms and nourishing facial oils to rich lotions and body butters, every Wild &amp; Blue Botanicals product is handcrafted in small batches using slow-infused botanical oils.</p>
                 <p>Below you can find our selection of products - <strong>please note</strong> that due to the nature of small batches, all products are limited to 2 per person, per order.</p>
                 <p>Tap/Click any product to learn more, or add it to your order for local pickup.</p>
+                <p><strong>More product details are on the way - check back soon, or reach out directly if you have questions; info@wildandblue.org</strong></p>
             </div>
         </section>
 
-        <section class="section">
-            <div class="product-grid" id="product-grid"></div>
-        </section>
+        <div id="product-sections"></div>
     </main>
 
     <!-- SITE FOOTER -->
@@ -133,9 +144,9 @@
                     <strong>Thank you for understanding.</strong></p>
                 </div>
 
-                <form id="order-form" class="order-form">
+                <form id="order-form" class="order-form" method="post">
                     <!-- bot trap -->
-                    <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
                     <label>Name
                         <input type="text" name="name" required autocomplete="name">
