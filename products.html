@@ -6,10 +6,22 @@
     <title>Products · Wild &amp; Blue Botanicals</title>
     <meta name="description" content="Discover products offered by Wild &amp; Blue Botanicals">
 
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' https://fonts.googleapis.com;
+               font-src https://fonts.gstatic.com;
+               img-src 'self';
+               connect-src https://api.web3forms.com;
+               form-action 'none';
+               base-uri 'self';
+               object-src 'none'">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/products.css">
 </head>
 
 <body>
@@ -36,40 +48,25 @@
     <!-- SECTIONS -->
     <main>
 
-        <section class="center-block products">
-
-            <!-- LEAF SVG -->
-            <svg class="leaf-icon" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M20 36V8"/>
-                <path d="M20 14c-6 0-9-4-9-8 5 0 9 3 9 8z"/>
-                <path d="M20 14c6 0 9-4 9-8-5 0-9 3-9 8z"/>
-                <path d="M20 24c-6 0-10-4-10-9 6 0 10 4 10 9z"/>
-                <path d="M20 24c6 0 10-4 10-9-6 0-10 4-10 9z"/>
-            </svg>
-
-            <!-- HEADER -->
-            <h1>Products</h1>
-
-            <!-- BODY -->
-            <p class="pill">Coming soon</p>
-            <p>
-                Wild &amp; Blue Botanicals offers many different oils, salves, lotions and balms, 
-                each handcrafted in small batches with infused botanical oils. Check back soon for 
-                more information on specific products.
-            </p>
-
-            <!-- CHIPS -->
-            <div class="chip-row">
-                <span class="chip">Oils</span>
-                <span class="chip">Salves</span>
-                <span class="chip">Lotions</span>
-                <span class="chip">Balms</span>
+        <section class="photo-hero hero-products">
+            <div class="hero-card">
+                <!-- LEAF SVG -->
+                <svg class="leaf-icon" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M20 36V8"/>
+                    <path d="M20 14c-6 0-9-4-9-8 5 0 9 3 9 8z"/>
+                    <path d="M20 14c6 0 9-4 9-8-5 0-9 3-9 8z"/>
+                    <path d="M20 24c-6 0-10-4-10-9 6 0 10 4 10 9z"/>
+                    <path d="M20 24c6 0 10-4 10-9-6 0-10 4-10 9z"/>
+                </svg>
+                <h1>Explore Our Small-Batch Blends</h1>
+                <p>From soothing herbal balms and nourishing facial oils to rich lotions and body butters, every Wild &amp; Blue Botanicals product is handcrafted in small batches using slow-infused botanical oils.</p>
+                <p>Below you can find our selection of products - <strong>please note</strong> that due to the nature of small batches, all products are limited to 2 per person, per order.</p>
+                <p>Tap/Click any product to learn more, or add it to your order for local pickup.</p>
+                <p><strong>More product details are on the way - check back soon, or reach out directly if you have questions; info@wildandblue.org</strong></p>
             </div>
-
-            <!-- INGREDIENTS LINK-->
-            <a class="btn btn-outline" href="ingredients.html">Browse ingredients</a>
         </section>
 
+        <div id="product-sections"></div>
     </main>
 
     <!-- SITE FOOTER -->
@@ -92,7 +89,7 @@
                 </div>
 
                 <section class="logo-band section-logo">
-                    <img src="images/logo.png" alt="Wild &amp; Blue Botanicals logo">
+                    <img src="images/logo-alt.png" alt="Wild &amp; Blue Botanicals logo">
                     <p>the power of plants, rooted in wisdom</p>
                 </section>
 
@@ -107,6 +104,87 @@
             <p class="copyright">© 2026 Wild &amp; Blue Botanicals</p>
         </div>
     </footer>
+
+    <!-- Reactive floating cart button -->
+    <button type="button" id="cart-button" class="cart-button" hidden>
+        Your Order <span id="cart-count" class="cart-count">0</span>
+    </button>
+
+    <!-- Product pop-up -->
+    <dialog id="product-modal" class="product-modal">
+        <button class="modal-close" type="button" aria-label="Close">&times;</button>
+        <div class="modal-inner">
+            <img class="modal-img" src="" alt="">
+            <div class="modal-details"></div>
+        </div>
+    </dialog>
+
+    <!-- Order pop-up -->
+    <dialog id="cart-modal" class="product-modal cart-modal">
+        <button class="modal-close" type="button" aria-label="Close">&times;</button>
+        <div class="cart-inner">
+
+            <div id="cart-view">
+                <p class="eyebrow">Local pickup - Duluth area only</p>
+                <h2>Your Order</h2>
+
+                <ul id="cart-items" class="cart-items"></ul>
+                <p class="cart-total-row">Estimated total <strong id="cart-total">$0.00</strong></p>
+
+                <!-- Disclaimer regarding local only -->
+                <div class="note" role="note">
+                    <p><strong>No payment is taken online. </strong>
+                    After you send your order, Deb will email you 
+                    to confirm the availability of products, as well 
+                    as your total price after tax, and arrange a time and date for payment / pickup.</p>
+                    <p><strong>Please note:</strong> currently, we are only 
+                    able to process orders for local customers - 
+                    <strong>We do not offer shipping</strong> - 
+                    if you are unable to pick up your order in the Duluth area, please do not place an order. 
+                    <strong>Thank you for understanding.</strong></p>
+                </div>
+
+                <form id="order-form" class="order-form" method="post">
+                    <!-- bot trap -->
+                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+                    <label>Name
+                        <input type="text" name="name" required autocomplete="name">
+                    </label>
+                    <label>Email
+                        <input type="email" name="email" required autocomplete="email">
+                    </label>
+                    <label>Phone <span class="optional">(optional)</span>
+                        <input type="tel" name="phone" autocomplete="tel">
+                    </label>
+                    <label>City
+                        <input type="text" name="city" required autocomplete="address-level2">
+                    </label>
+                    <label>Notes <span class="optional">(optional)</span>
+                        <textarea name="notes" rows="3"></textarea>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="local" required>
+                        I understand there is no shipping. Deb will contact me to arrange payment and local pickup.
+                    </label>
+
+                    <button type="submit" class="btn btn-solid">Send my order</button>
+                    <p id="order-status" class="order-status" role="alert"></p>
+                </form>
+            </div>
+
+            <div id="cart-thanks" class="cart-thanks" hidden>
+                <span class="cs-flourish" aria-hidden="true">❦</span>
+                <h2>Thank you!</h2>
+                <p>Your order <strong id="thanks-order-id"></strong> has been sent.
+                   Deb will email you soon to confirm the details.</p>
+                <button type="button" class="btn btn-outline" id="thanks-close">Back to products</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
 
 </body>
 </html>
